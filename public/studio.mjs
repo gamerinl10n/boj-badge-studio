@@ -1,3 +1,4 @@
+import { messages } from "./locale.mjs";
 import { demo, renderBadge, svgUrl, validHandle } from "./badge.mjs";
 
 const byId = (id) => document.getElementById(id);
@@ -12,6 +13,69 @@ const copyStatus = byId("copy-status");
 let profile = null;
 let sampleTier = demo.tier;
 let pendingLookup;
+let lookupMessage = "hint";
+let copyMessage;
+const root = document.documentElement;
+const language = byId("language");
+const theme = byId("page-theme");
+const background = byId("background");
+
+function preference(key, value) {
+  try {
+    if (value === undefined) return localStorage.getItem("boj-" + key);
+    localStorage.setItem("boj-" + key, value);
+  } catch {
+    return null;
+  }
+}
+
+const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+const storedLanguage = preference("language");
+let locale = Object.hasOwn(messages, storedLanguage) ? storedLanguage : "ko";
+let pageTheme = preference("theme") ?? (systemTheme.matches ? "dark" : "light");
+const t = (key) => messages[locale][key];
+
+function updateLabels() {
+  root.lang = locale;
+  root.dataset.theme = pageTheme;
+  language.value = locale;
+  language.setAttribute("aria-label", t("language"));
+  theme.setAttribute("aria-pressed", String(pageTheme === "dark"));
+  theme.textContent = t(pageTheme === "dark" ? "themeLight" : "themeDark");
+  for (const element of document.querySelectorAll("[data-label]")) {
+    element.textContent = t(element.dataset.label);
+  }
+  document.querySelector('meta[name="description"]').content = t("description");
+  input.placeholder = t("handlePlaceholder");
+  markdown.placeholder = t("markdownPlaceholder");
+  preview.alt = t("previewAlt");
+  background.textContent = t(background.getAttribute("aria-pressed") === "true" ? "dim" : "bright");
+  byId("preview-heading").textContent = profile ? "@" + profile.handle : t("example");
+  status.textContent = t(lookupMessage);
+  copyStatus.textContent = copyMessage ? t(copyMessage) : "";
+}
+
+function announceLookup(key) {
+  lookupMessage = key;
+  status.textContent = t(key);
+}
+
+function announceCopy(key) {
+  copyMessage = key;
+  copyStatus.textContent = key ? t(key) : "";
+}
+
+language.addEventListener("change", () => {
+  locale = language.value;
+  preference("language", locale);
+  updateLabels();
+});
+
+theme.addEventListener("click", () => {
+  pageTheme = pageTheme === "dark" ? "light" : "dark";
+  preference("theme", pageTheme);
+  updateLabels();
+});
 
 function render() {
   const options = Object.fromEntries(new FormData(settings));
@@ -22,14 +86,14 @@ function render() {
   preview.src = "data:image/svg+xml," + encodeURIComponent(svg);
   preview.classList.remove("reveal");
   requestAnimationFrame(() => preview.classList.add("reveal"));
-  byId("preview-heading").textContent = profile ? "@" + profile.handle : "예시 배지";
+  byId("preview-heading").textContent = profile ? "@" + profile.handle : t("example");
   markdown.value = profile
     ? "[![solved.ac 티어](" + new URL(svgUrl(profile.handle, options), location.origin).href +
       ")](https://solved.ac/u/" + profile.handle + ")"
     : "";
   byId("sample").hidden = Boolean(profile);
   copy.disabled = !profile;
-  copyStatus.textContent = "";
+  announceCopy();
 }
 settings.addEventListener("change", render);
 
@@ -42,28 +106,28 @@ form.addEventListener("submit", async (event) => {
   pendingLookup = request;
   profile = null;
   render();
-  status.textContent = "프로필 조회 중…";
+  announceLookup("loading");
   try {
     const response = await fetch("/api/profile?" + new URLSearchParams({ handle }), { signal: request.signal });
     if (request.signal.aborted) return;
     if (!response.ok) {
-      status.textContent = response.status === 503 ? "실시간 조회를 준비 중이에요. 예시 배지는 꾸며볼 수 있어요." : response.status === 404 ? "solved.ac에서 해당 프로필을 찾을 수 없어요." : "지금 프로필을 불러올 수 없어요. 잠시 후 다시 시도해 주세요.";
+      announceLookup(response.status === 503 ? "unavailable" : response.status === 404 ? "missing" : "failed");
       return;
     }
     const result = await response.json();
     if (request.signal.aborted) return;
     profile = result;
-    status.textContent = "프로필을 불러왔어요.";
+    announceLookup("loaded");
     render();
   } catch {
-    if (!request.signal.aborted) status.textContent = "연결을 확인하고 다시 시도해 주세요.";
+    if (!request.signal.aborted) announceLookup("network");
   }
 });
 
 byId("background").addEventListener("click", ({ currentTarget }) => {
   const light = byId("stage").classList.toggle("light");
   currentTarget.setAttribute("aria-pressed", String(light));
-  currentTarget.textContent = light ? "어두운 배경" : "밝은 배경";
+  currentTarget.textContent = t(light ? "dim" : "bright");
 });
 
 byId("sample").addEventListener("click", () => {
@@ -74,11 +138,12 @@ byId("sample").addEventListener("click", () => {
 copy.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(markdown.value);
-    copyStatus.textContent = "복사했어요.";
+    announceCopy("copied");
   } catch {
     markdown.focus();
     markdown.select();
-    copyStatus.textContent = "선택한 코드를 복사해 주세요.";
+    announceCopy("copyManual");
   }
 });
+updateLabels();
 render();
