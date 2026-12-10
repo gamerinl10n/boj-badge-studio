@@ -9,12 +9,11 @@
 <script type="module" src="/studio.mjs"></script>
 </head>
 <body>
-<header><a href="/" class="brand"><span aria-hidden="true">◆</span> BOJ Badge Studio</a><a href="https://github.com/gamerinl10n/boj-badge-studio">GitHub ↗</a></header>
+<header><div class="topbar"><h1><a href="/" class="brand"><span aria-hidden="true">◆</span> BOJ Badge Studio</a></h1><a class="repo" href="https://github.com/gamerinl10n/boj-badge-studio">GitHub ↗</a></div></header>
 <main>
-  <h1>내 티어를<br><em>내 스타일로.</em></h1>
-  <p class="intro">solved.ac 배지를 꾸미고 GitHub README에 붙여 보세요.</p>
   <div class="studio">
-    <section class="controls" aria-label="배지 설정">
+    <section class="controls" aria-labelledby="settings-title">
+      <h2 id="settings-title">배지 설정</h2>
       <form id="lookup">
         <label for="handle">solved.ac 핸들</label>
         <div class="lookup"><input id="handle" required maxlength="20" pattern="[A-Za-z0-9_]+" placeholder="핸들 입력" spellcheck="false" autocomplete="off" autocapitalize="none" aria-describedby="lookup-status"><button class="primary" type="submit">조회</button></div>
@@ -38,12 +37,11 @@
       </form>
     </section>
     <section class="preview" aria-label="배지 미리보기">
-      <div class="preview-head"><strong id="preview-heading">예시 배지</strong><div class="preview-actions"><button id="sample" type="button">예시 티어 변경</button><button id="background" type="button" aria-pressed="false">밝은 배경</button></div></div>
+      <div class="preview-head"><div><h2>미리보기</h2><span id="preview-heading">예시 배지</span></div><div class="preview-actions"><button id="sample" type="button">예시 티어 변경</button><button id="background" type="button" aria-pressed="false">밝은 배경</button></div></div>
       <div class="stage" id="stage"><img id="badge" width="360" height="160" alt="배지 미리보기"></div>
       <div class="export">
-        <label for="markdown">GitHub README 코드</label>
+        <div class="export-head"><label for="markdown">GitHub README 코드</label><button id="copy" disabled>Markdown 복사</button></div>
         <textarea id="markdown" rows="2" readonly placeholder="핸들을 조회하면 코드가 생성됩니다."></textarea>
-        <button class="primary" id="copy" disabled>Markdown 복사</button>
         <span id="copy-status" role="status"></span>
       </div>
     </section>
