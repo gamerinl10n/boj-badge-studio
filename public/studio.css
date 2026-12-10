@@ -100,17 +100,21 @@ footer { padding-block: 16px 30px; }
 :root[lang="ja"] { font-family: "Nunito", "M PLUS Rounded 1c", system-ui, sans-serif; }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #171c19;
-  --ink: #edf1e8;
-  --paper: #212923;
-  --line: #424e45;
-  --muted: #b9c5bb;
-  --accent: #a5d0b2;
-  --soft: #28322b;
-  --selected: #30463a;
-  --selected-ink: #d7f1de;
-  --selected-line: #7eab8c;
-  --button-ink: #1a3528;
+  --page: #1a1a1a;
+  --ink: #f0f0f0;
+  --paper: #2d2d2d;
+  --line: #3f3f46;
+  --muted: #b4b4b4;
+  --accent: #98ddca;
+  --soft: #242424;
+  --selected: #1f2e2a;
+  --selected-ink: #b3e8db;
+  --selected-line: #698c81;
+  --button-ink: #172622;
+}
+:root[data-theme="dark"] .stage:not(.light) {
+  --canvas: #222222;
+  --dot: #45454a;
 }
 .topbar { flex-wrap: wrap; padding-block: 10px; }
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
