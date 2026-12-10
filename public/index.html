@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="solved.ac 티어 배지를 꾸미고 GitHub README에 붙여 보세요.">
+<title>BOJ Badge Studio</title>
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/studio.css">
+<script type="module" src="/studio.mjs"></script>
+</head>
+<body>
+<header><div class="topbar"><h1><a href="/" class="brand"><img src="/icon.svg" alt="" width="32" height="32"> BOJ Badge Studio</a></h1><nav class="toolbar">
+  <button id="page-theme" type="button" aria-pressed="false">다크 모드</button>
+  <select id="language" aria-label="언어">
+    <option value="ko" lang="ko">한국어</option>
+    <option value="en" lang="en">English</option>
+    <option value="zh-CN" lang="zh-CN">简体中文</option>
+    <option value="ja" lang="ja">日本語</option>
+  </select>
+  <a class="repo" href="https://github.com/gamerinl10n/boj-badge-studio">GitHub ↗</a>
+</nav></div></header>
+<main>
+  <div class="studio">
+    <section class="controls" aria-labelledby="settings-title">
+      <h2 id="settings-title" data-label="settings">배지 설정</h2>
+      <form id="lookup">
+        <label for="handle" data-label="handle">solved.ac 핸들</label>
+        <div class="lookup"><input id="handle" required maxlength="20" pattern="[A-Za-z0-9_]+" placeholder="핸들 입력" spellcheck="false" autocomplete="off" autocapitalize="none" aria-describedby="lookup-status"><button class="primary" type="submit" data-label="lookup">조회</button></div>
+        <p id="lookup-status" role="status">백준 아이디와 다를 수 있어요.</p>
+      </form>
+      <form id="settings">
+        <fieldset><legend data-label="layout">형태</legend><div class="choices">
+          <label><input type="radio" name="layout" value="card" checked><span data-label="card">카드</span></label>
+          <label><input type="radio" name="layout" value="compact"><span data-label="compact">한 줄</span></label>
+        </div></fieldset>
+        <fieldset><legend data-label="emblem">문장</legend><div class="choices">
+          <label><input type="radio" name="icon" value="crest" checked><span data-label="crest">방패</span></label>
+          <label><input type="radio" name="icon" value="gem"><span data-label="gem">보석</span></label>
+          <label><input type="radio" name="icon" value="blades"><span data-label="blades">검</span></label>
+        </div></fieldset>
+        <fieldset><legend data-label="badgeTheme">배지 테마</legend><div class="choices">
+          <label><input type="radio" name="theme" value="dark" checked><span data-label="dark">다크</span></label>
+          <label><input type="radio" name="theme" value="light"><span data-label="light">라이트</span></label>
+        </div></fieldset>
+        <fieldset><legend data-label="details">표시할 항목</legend><div class="checks"><label><input type="checkbox" name="solved" checked> <span data-label="solved">푼 문제 수</span></label><label><input type="checkbox" name="class" checked> <span data-label="class">클래스</span></label></div></fieldset>
+      </form>
+    </section>
+    <section class="preview" aria-labelledby="preview-title">
+      <div class="preview-head"><div><h2 id="preview-title" data-label="preview">미리보기</h2><span id="preview-heading">예시 배지</span></div><div class="preview-actions"><button id="sample" type="button" data-label="sample">예시 티어 변경</button><button id="background" type="button" aria-pressed="false">밝은 배경</button></div></div>
+      <div class="stage" id="stage"><img id="badge" width="360" height="160" alt="배지 미리보기"></div>
+      <div class="export">
+        <div class="export-head"><label for="markdown" data-label="markdown">GitHub README 코드</label><button id="copy" disabled data-label="copy">Markdown 복사</button></div>
+        <textarea id="markdown" rows="2" readonly placeholder="핸들을 조회하면 코드가 생성됩니다."></textarea>
+        <span id="copy-status" role="status"></span>
+      </div>
+    </section>
+  </div>
+</main>
+<footer><span data-label="credit">프로필 데이터 제공</span> <a href="https://solved.ac">solved.ac ↗</a></footer>
+</body>
+</html>
