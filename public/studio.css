@@ -127,3 +127,49 @@ footer { padding-block: 16px 30px; }
 
 :root[lang="ko"] { font-synthesis: none; }
 :root[lang="ko"] :is(h1, h2, button, label, legend) { font-weight: 400; }
+
+.brand-icon {
+  position: relative;
+  flex: none;
+  isolation: isolate;
+}
+.brand-icon::before,
+.brand-icon::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+  opacity: 0;
+}
+.brand-icon::before {
+  inset: 0;
+  border-radius: 27%;
+  background: linear-gradient(115deg, transparent 36%, #fff7ccaa 47%, #ffffffd9 50%, transparent 63%);
+  background-size: 240% 100%;
+  animation: brand-glint .85s ease-out .25s;
+}
+.brand-icon::after {
+  width: 12px;
+  height: 12px;
+  top: -3px;
+  right: -3px;
+  background: #fff0b5;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  animation: brand-spark .7s ease-out .65s;
+}
+.brand:is(:hover, :focus-visible) .brand-icon::after {
+  animation: brand-spark .7s ease-out;
+}
+@keyframes brand-glint {
+  from { background-position: 100% 0; opacity: 0; }
+  28%, 60% { opacity: .88; }
+  to { background-position: 0 0; opacity: 0; }
+}
+@keyframes brand-spark {
+  from, to { transform: scale(.25) rotate(-20deg); opacity: 0; }
+  42% { transform: scale(1) rotate(12deg); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-icon::before,
+  .brand-icon::after,
+  .brand:is(:hover, :focus-visible) .brand-icon::after { animation: none; }
+}
