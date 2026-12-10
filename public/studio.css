@@ -120,3 +120,6 @@ footer { padding-block: 16px 30px; }
 .stage { border-radius: 16px; }
 .controls h2, .preview h2 { font-size: 1.15rem; }
 @media (max-width: 690px) { .topbar { gap: 8px; } }
+
+:root[lang="ko"] { font-synthesis: none; }
+:root[lang="ko"] :is(h1, h2, button, label, legend) { font-weight: 400; }
