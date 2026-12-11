@@ -6,7 +6,23 @@ solved.ac 티어 배지를 직접 꾸며 GitHub README에 붙이는 도구입니
 - 라이트·다크 배경 미리보기와 푼 문제 수·클래스 표시 설정
 - 공개 SVG 주소를 포함한 Markdown 복사
 
-## 실행
+## 내 배지 만들기
+
+[BOJ Badge Studio 열기](https://boj-badge-studio.vercel.app) → solved.ac 핸들 조회 → 디자인 선택 → **Markdown 복사** → GitHub 프로필 README에 붙여 넣기
+
+[![gamerinl10n의 티어](https://boj-badge-studio.vercel.app/api/badge?handle=gamerinl10n)](https://solved.ac/u/gamerinl10n)
+
+![한 줄 배지](https://boj-badge-studio.vercel.app/api/badge?handle=gamerinl10n&layout=compact&theme=light&icon=gem&motion=off)
+
+```md
+[![solved.ac](https://boj-badge-studio.vercel.app/api/badge?handle=gamerinl10n)](https://solved.ac/u/gamerinl10n)
+```
+
+예시의 두 핸들을 내 핸들로 바꾸세요. GitHub 이미지 캐시 때문에 변경 사항이 늦게 표시될 수 있습니다.
+
+[개인정보 처리방침](https://boj-badge-studio.vercel.app/privacy.html)
+
+## 직접 호스팅하기
 
 Node.js 22 이상에서 `npx vercel dev`를 실행합니다. API 설정 전에도 예시 티어로 편집기를 사용할 수 있습니다.
 
@@ -20,3 +36,10 @@ Node.js 22 이상에서 `npx vercel dev`를 실행합니다. API 설정 전에�
 배포 후 편집기에서 생성한 Markdown은 `/api/badge`를 가리킵니다. URL의 `handle`은 solved.ac 핸들이며, 백준 아이디와 다를 수 있습니다. `layout`은 `card` 또는 `compact`, `theme`은 `dark` 또는 `light`, `icon`은 `crest`, `gem`, `blades` 중 하나입니다. `solved=0`, `class=0`으로 해당 항목을 숨길 수 있습니다.
 
 프로필은 solved.ac 공식 v4 API에서 조회합니다. 핸들과 공개 통계(티어, 해결 수, 클래스)는 배지를 만드는 데 사용하며 데이터베이스에 저장하지 않습니다. 짧은 응답 캐시로 중복 조회를 줄입니다. 배지 문장은 이 프로젝트의 오리지널 디자인입니다.
+
+## 꾸미기 옵션
+
+- `icon=tier`는 티어에 따라 문양이 달라집니다.
+- `motion=sparkle`은 빛과 별, `motion=shine`은 빛만 표시합니다. `motion=off`는 정적 SVG를 만듭니다.
+- `color=83e4cd`처럼 # 없이 여섯 자리 색상 코드를 지정하세요.
+- `progress=1`은 [AC 레이팅 기준](https://solved.ac/en/help/stats/ac-rating)에 따른 구간 진행률을 표시합니다. 레이팅이 없거나 최고 티어인 경우 숨깁니다.

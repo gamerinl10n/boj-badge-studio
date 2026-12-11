@@ -32,11 +32,19 @@
         <p id="lookup-status" role="status">백준 아이디와 다를 수 있어요.</p>
       </form>
       <form id="settings">
+        <fieldset><legend data-label="presets">프리셋</legend>
+          <div class="presets">
+            <button type="button" data-preset="classic" data-label="classic">기본</button>
+            <button type="button" data-preset="aurora" data-label="aurora">오로라</button>
+            <button type="button" data-preset="mini" data-label="mini">미니</button>
+          </div>
+        </fieldset>
         <fieldset><legend data-label="layout">형태</legend><div class="choices">
           <label><input type="radio" name="layout" value="card" checked><span data-label="card">카드</span></label>
           <label><input type="radio" name="layout" value="compact"><span data-label="compact">한 줄</span></label>
         </div></fieldset>
         <fieldset><legend data-label="emblem">문장</legend><div class="choices">
+          <label><input type="radio" name="icon" value="tier"><span data-label="tier">티어별</span></label>
           <label><input type="radio" name="icon" value="crest" checked><span data-label="crest">방패</span></label>
           <label><input type="radio" name="icon" value="gem"><span data-label="gem">보석</span></label>
           <label><input type="radio" name="icon" value="blades"><span data-label="blades">검</span></label>
@@ -45,7 +53,17 @@
           <label><input type="radio" name="theme" value="dark" checked><span data-label="dark">다크</span></label>
           <label><input type="radio" name="theme" value="light"><span data-label="light">라이트</span></label>
         </div></fieldset>
-        <fieldset><legend data-label="details">표시할 항목</legend><div class="checks"><label><input type="checkbox" name="solved" checked> <span data-label="solved">푼 문제 수</span></label><label><input type="checkbox" name="class" checked> <span data-label="class">클래스</span></label></div></fieldset>
+        <fieldset><legend data-label="motion">애니메이션</legend><div class="choices">
+          <label><input type="radio" name="motion" value="sparkle" checked><span data-label="sparkle">반짝임</span></label>
+          <label><input type="radio" name="motion" value="shine"><span data-label="shine">빛줄기</span></label>
+          <label><input type="radio" name="motion" value="off"><span data-label="off">끄기</span></label>
+        </div></fieldset>
+        <fieldset><legend id="accent-label" data-label="accent">강조색</legend><div class="presets">
+          <input id="accent" type="color" value="#76e4bb" aria-labelledby="accent-label">
+          <button type="button" id="reset-color" data-label="reset">기본색</button>
+        </div></fieldset>
+        <fieldset><legend data-label="details">표시할 항목</legend><div class="checks"><label><input type="checkbox" name="solved" checked> <span data-label="solved">푼 문제 수</span></label><label><input type="checkbox" name="class" checked> <span data-label="class">클래스</span></label>
+          <label><input type="checkbox" name="progress"> <span data-label="progress">다음 티어 진행률</span></label></div></fieldset>
       </form>
     </section>
     <section class="preview" aria-labelledby="preview-title">
@@ -59,6 +77,6 @@
     </section>
   </div>
 </main>
-<footer><span data-label="credit">프로필 데이터 제공</span> <a href="https://solved.ac">solved.ac ↗</a></footer>
+<footer><span data-label="credit">프로필 데이터 제공</span> <a href="https://solved.ac">solved.ac ↗</a> · <a href="/privacy.html" data-label="privacy">개인정보 처리방침</a></footer>
 </body>
 </html>

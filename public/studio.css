@@ -202,3 +202,22 @@ footer { padding-block: 16px 30px; }
   .brand:is(:hover, :focus-visible) .brand-sparkle::before,
   .brand:is(:hover, :focus-visible) .brand-sparkle::after { animation: none; }
 }
+
+.presets { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+#accent { width: 52px; height: 36px; border: 1px solid var(--line); background: var(--soft); border-radius: 10px; cursor: pointer; }
+.choices { flex-wrap: wrap; }
+.choices label { min-width: 3.3rem; }
+.policy { max-width: 700px; line-height: 1.8; }
+.policy h2 { margin-top: 1.6em; }
+.policy a { text-decoration: underline; }
+@media (min-width: 691px) {
+  .studio { overflow: clip; }
+  .preview { position: sticky; top: 0; align-self: start; }
+}
+@media (max-width: 690px) {
+  .studio { display: flex; flex-direction: column; }
+  .preview { display: contents; }
+  .preview-head, .stage { order: -1; margin: 12px 12px 0; }
+  .export { margin: 14px; }
+  .stage { min-height: 174px; padding: 12px; }
+}
