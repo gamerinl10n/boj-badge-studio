@@ -68,10 +68,16 @@ export function sampleProfile(tier) {
 }
 
 export const motionStyles = `@media (prefers-reduced-motion: no-preference) {
+  .orbit { animation: spin 12s linear infinite; }
+  .pulse { animation: breathe 3s ease-in-out infinite alternate; }
+  .rise { animation: drift 4s ease-out infinite; }
   .shine { animation: sweep 5s ease-in-out infinite; }
   .star { animation: twinkle 5s ease-out infinite; }
   .echo { animation-delay: .45s; }
 }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes breathe { to { opacity: .85; transform: scale(1.1); } }
+@keyframes drift { from { opacity: 0; transform: translateY(14px); } 45% { opacity: 1; } to { opacity: 0; transform: translateY(-14px); } }
 @keyframes sweep {
   0% { transform: translateX(-45px); opacity: 0; }
   6%, 22% { opacity: .95; }
@@ -83,7 +89,15 @@ export const motionStyles = `@media (prefers-reduced-motion: no-preference) {
   29% { opacity: .8; transform: scale(.8); }
 }`;
 
-function illuminate(icon, motion) {
+function tierEffect(group) {
+  const effect = ["pulse","rise","orbit","pulse","rise","orbit","pulse","orbit"][group];
+  const count = [1,3,4,6,7,8,10,12][group];
+  const motes = Array.from({length: count}, (_, i) =>
+    `<path transform="rotate(${360*i/count}) translate(0 -30)" d="M0 -4 2 0 0 4 -2 0Z"/>`).join("");
+  return `<g transform="translate(40 32)" fill="currentColor"><g class="${effect}" opacity=".48">${motes}</g></g>`;
+}
+
+function illuminate(icon, motion, tier) {
   if (motion === "off") return icon;
   const star = '<path d="M0-11Q1-1 9 0Q1 1 0 11Q-1 1-9 0Q-1-1 0-11Z" fill="currentColor"/>' +
     '<path d="M0-6 1-1 5 0 1 1 0 6-1 1-5 0-1-1Z" fill="white"/>';
@@ -97,6 +111,7 @@ function illuminate(icon, motion) {
       <use href="#emblem"/>
     </mask>
   </defs>
+  ${motion === "ranked" ? tierEffect(Math.ceil(tier / 5)) : ""}
   <g id="emblem">${icon}</g>
   <g mask="url(#silhouette)">
     <g class="shine" opacity="0"><rect width="28" height="68" transform="skewX(-22)" fill="url(#beam)"/></g>
@@ -182,7 +197,7 @@ function wideBody(profile, options, palette, label, icon) {
   const trend = options.history !== "0" && profile.history?.length > 1;
   const mix = options.distribution !== "0" && profile.distribution?.length === 6;
   return `<g clip-path="url(#inside)">${backdrop(options.skin, accent)}</g>
-    <g transform="translate(21 28) scale(1.4)" color="${accent}">${illuminate(icon, options.motion)}</g>
+    <g transform="translate(21 28) scale(1.4)" color="${accent}">${illuminate(icon, options.motion, profile.tier)}</g>
     <g font-family="system-ui, sans-serif" fill="${ink}">
       ${options.title !== "0" ? `<text x="77" y="129" text-anchor="middle" font-size="13" fill="${muted}">${award}</text>` : ""}
       <text x="151" y="31" fill="${muted}" font-size="15">@${xml(profile.handle)}</text>
@@ -211,7 +226,10 @@ export function renderBadge(profile, options = {}) {
   const label = tier > 0 && tier < 31 ? rank + " " + divisions[(tier - 1) % 5] : rank;
   const light = options.theme === "light";
   const compact = options.layout === "compact";
-  const bg = light ? "#faf6ed" : "#14131f";
+  const forest = options.palette === "forest";
+  const bg = forest ? (light ? "#effaf5" : "#102621") : (light ? "#faf6ed" : "#14131f");
+  const end = typeof options.gradient === "string" && /^[a-f0-9]{6}$/i.test(options.gradient)
+    ? "#" + options.gradient : forest ? (light ? "#54c79e" : "#37dcaf") : null;
   const ink = light ? "#221b2c" : "#fcf7ec";
   const muted = light ? "#51465e" : "#c5bed0";
   const detail = [
@@ -241,6 +259,7 @@ export function renderBadge(profile, options = {}) {
     <title>${title}</title>
     ${options.motion === "off" ? "" : `<style>${motionStyles}</style>`}
     <defs>
+      ${end ? `<linearGradient id="wash" x2="100%" y2="75%"><stop stop-color="${bg}"/><stop offset="1" stop-color="${end}" stop-opacity=".2"/></linearGradient>` : ""}
       <clipPath id="inside"><rect x="1" y="1" width="${width-2}" height="${height-2}" rx="12"/></clipPath>
       <linearGradient id="metal" x2="0%" y2="100%">
         <stop stop-color="${accent}"/>
@@ -248,10 +267,11 @@ export function renderBadge(profile, options = {}) {
       </linearGradient>
     </defs>
     <rect x=".5" y=".5" width="${width - 1}" height="${height - 1}" rx="12" fill="${bg}" stroke="${accent}" stroke-opacity=".58"/>
+    ${end ? `<rect x="1" y="1" width="${width-2}" height="${height-2}" rx="12" fill="url(#wash)"/>` : ""}
     ${detailed ? wideBody(profile, options, { ink, muted, accent }, label, icon) : `
     ${stripes}
     ${options.progress === "1" ? progressBar(profile, accent, compact, width) : ""}
-    <g transform="${transform}" color="${accent}">${illuminate(icon, options.motion)}</g>
+    <g transform="${transform}" color="${accent}">${illuminate(icon, options.motion, profile.tier)}</g>
     <g font-family="system-ui, sans-serif">
       <text x="${x}" y="${compact ? (wide ? 43 : 28) : (wide ? 100 : 84)}" fill="${ink}" font-size="${compact ? 17 : (wide ? 40 : 34)}" font-weight="750">${label}</text>
       <text x="${compact && wide ? 245 : x}" y="${compact ? (wide ? 43 : 46) : 41}" fill="${muted}" font-size="${wide ? 16 : 12}">@${xml(profile.handle)}</text>

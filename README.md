@@ -6,6 +6,18 @@ solved.ac 티어 배지를 직접 꾸며 GitHub README에 붙이는 도구입니
 - 라이트·다크 배경 미리보기와 푼 문제 수·클래스 표시 설정
 - 공개 SVG 주소를 포함한 Markdown 복사
 
+## 디자인 예시
+
+![CodeGrass Forest](https://boj-badge-studio.vercel.app/api/badge?handle=gamerinl10n&width=full&palette=forest&motion=ranked&theme=light&progress=1&color=29856d)
+
+![Aurora](https://boj-badge-studio.vercel.app/api/badge?handle=gamerinl10n&width=full&skin=glow&motion=ranked&gradient=9366ff&progress=1)
+
+자동 테마는 GitHub README의 `<picture>`에서 시스템 색상 설정에 따라 SVG를 선택합니다. 스튜디오의 미리보기 배경 버튼으로 두 상태를 확인하세요.
+
+- `motion=ranked`는 티어 그룹별 효과를 적용합니다. 움직임 줄이기를 지원합니다.
+- `palette=forest`는 CodeGrass와 어울리는 숲 배경입니다.
+- `color=29856d`는 강조색, `gradient=9366ff`는 배경에 섞을 색입니다. # 없이 6자리 HEX를 사용하세요.
+
 ## 내 배지 만들기
 
 [BOJ Badge Studio 열기](https://boj-badge-studio.vercel.app) → solved.ac 핸들 조회 → 디자인 선택 → **Markdown 복사** → GitHub 프로필 README에 붙여 넣기
