@@ -53,7 +53,10 @@ export const messages = {
     "classic": "기본",
     "aurora": "오로라",
     "mini": "미니",
-    "busy": "조회가 많아요. 잠시 후 다시 시도해 주세요."
+    "busy": "조회가 많아요. 잠시 후 다시 시도해 주세요.",
+    "readmeWidth": "README 너비",
+    "full": "한 칸",
+    "half": "반 칸"
   },
   "en": {
     "settings": "Badge settings",
@@ -109,7 +112,10 @@ export const messages = {
     "classic": "Classic",
     "aurora": "Aurora",
     "mini": "Mini",
-    "busy": "Too many requests. Please try again later."
+    "busy": "Too many requests. Please try again later.",
+    "readmeWidth": "README width",
+    "full": "Full row",
+    "half": "Half row"
   },
   "zh-CN": {
     "settings": "徽章设置",
@@ -165,7 +171,10 @@ export const messages = {
     "classic": "经典",
     "aurora": "极光",
     "mini": "迷你",
-    "busy": "请求过于频繁，请稍后重试。"
+    "busy": "请求过于频繁，请稍后重试。",
+    "readmeWidth": "README 宽度",
+    "full": "整行",
+    "half": "半行"
   },
   "ja": {
     "settings": "バッジ設定",
@@ -221,6 +230,9 @@ export const messages = {
     "classic": "基本",
     "aurora": "オーロラ",
     "mini": "ミニ",
-    "busy": "アクセスが集中しています。しばらくしてから再試行してください。"
+    "busy": "アクセスが集中しています。しばらくしてから再試行してください。",
+    "readmeWidth": "README の幅",
+    "full": "全幅",
+    "half": "半幅"
   }
 };

@@ -1,5 +1,5 @@
 import { messages } from "./locale.mjs";
-import { demo, sampleProfile, tierColor, renderBadge, svgUrl, validHandle } from "./badge.mjs";
+import { badgeSize, demo, sampleProfile, tierColor, renderBadge, svgUrl, validHandle } from "./badge.mjs";
 
 const byId = (id) => document.getElementById(id);
 const form = byId("lookup");
@@ -88,15 +88,20 @@ function render() {
   const current = profile ?? sampleProfile(sampleTier);
   accent.value = customColor ? "#" + customColor : tierColor(current.tier);
   const svg = renderBadge(current, options);
-  preview.height = options.layout === "compact" ? 76 : 160;
+  const size = badgeSize(options);
+  preview.width = size.width;
+  preview.height = size.height;
+  const percent = options.width === "full" ? "94.5%" : "47%";
+  preview.style.width = percent;
   preview.src = "data:image/svg+xml," + encodeURIComponent(svg);
   preview.classList.remove("reveal");
   requestAnimationFrame(() => preview.classList.add("reveal"));
   byId("preview-heading").textContent = profile ? "@" + profile.handle : t("example");
-  markdown.value = profile
-    ? "[![solved.ac 티어](" + new URL(svgUrl(profile.handle, options), location.origin).href +
-      ")](https://solved.ac/u/" + profile.handle + ")"
-    : "";
+  markdown.value = "";
+  if (profile) {
+    const src = new URL(svgUrl(profile.handle, options), location.origin).href.replaceAll("&", "&amp;");
+    markdown.value = `<a href="https://solved.ac/u/${profile.handle}"><img width="${percent}" alt="solved.ac tier for ${profile.handle}" src="${src}"></a>`;
+  }
   byId("sample").hidden = Boolean(profile);
   copy.disabled = !profile;
   announceCopy();
