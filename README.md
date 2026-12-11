@@ -28,9 +28,9 @@
 
 자동 테마는 스튜디오가 생성하는 `<picture>` 전체를 복사하세요. 화면의 색상 설정에 따라 두 SVG 중 하나를 표시합니다.
 
-### 반 칸과 한 줄 비교
+### 반 칸 카드 두 장 나란히 배치하기
 
-<img width="47%" alt="반 칸 오로라 색상 카드" src="https://boj-badge-studio.vercel.app/api/badge?handle=gamerinl10n&amp;width=half&amp;gradient=9366ff&amp;icon=tier&amp;motion=sparkle"> <img width="47%" alt="한 줄 정적 배지" src="https://boj-badge-studio.vercel.app/api/badge?handle=gamerinl10n&amp;width=half&amp;layout=compact&amp;theme=light&amp;icon=gem&amp;motion=off">
+<img width="47%" alt="반 칸 오로라 색상 카드" src="https://boj-badge-studio.vercel.app/api/badge?handle=gamerinl10n&amp;width=half&amp;gradient=9366ff&amp;icon=tier&amp;motion=sparkle"> <img width="47%" alt="반 칸 정적 배지" src="https://boj-badge-studio.vercel.app/api/badge?handle=gamerinl10n&amp;width=half&amp;layout=compact&amp;theme=light&amp;icon=gem&amp;motion=off">
 
 ## 디자인과 데이터
 
