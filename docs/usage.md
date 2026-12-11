@@ -1,5 +1,11 @@
 # Add a solved.ac card to your GitHub profile
 
+[한국어](../README.md) · **English** · [简体中文](../README.zh-CN.md) · [日本語](../README.ja.md)
+
+[![Full-width solved.ac profile card](https://boj-badge-studio.vercel.app/api/badge?handle=gamerinl10n&width=full&motion=ranked&progress=1)](https://boj-badge-studio.vercel.app/)
+
+## Get started
+
 1. Open [BOJ Badge Studio](https://boj-badge-studio.vercel.app/) and choose English in the language menu.
 2. Look up the handle from your solved.ac profile URL.
 3. Choose full width for rating history and difficulty distribution, or half width to pair two cards. Select Auto to follow the viewer's color preference.
