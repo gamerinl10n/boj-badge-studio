@@ -43,3 +43,7 @@ Node.js 22 이상에서 `npx vercel dev`를 실행합니다. API 설정 전에�
 - `motion=sparkle`은 빛과 별, `motion=shine`은 빛만 표시합니다. `motion=off`는 정적 SVG를 만듭니다.
 - `color=83e4cd`처럼 # 없이 여섯 자리 색상 코드를 지정하세요.
 - `progress=1`은 [AC 레이팅 기준](https://solved.ac/en/help/stats/ac-rating)에 따른 구간 진행률을 표시합니다. 레이팅이 없거나 최고 티어인 경우 숨깁니다.
+
+### README 너비
+
+한 칸은 94.5%, 반 칸은 47%입니다. 편집기에서 복사한 HTML을 README에 그대로 붙여 넣으세요. 반 칸 두 장을 나란히 놓을 때는 두 태그 사이에 빈 줄을 넣지 마세요. `width=full`은 가로형, `width=half`는 반 칸용 SVG를 만듭니다. 너비를 생략한 기존 URL은 360px을 유지합니다.

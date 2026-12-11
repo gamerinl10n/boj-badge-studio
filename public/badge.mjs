@@ -36,17 +36,22 @@ export function tierColor(tier) {
   return ranks[Math.ceil(tier / 5)][1];
 }
 
-function progressBar(profile, accent, compact) {
+export function badgeSize(options) {
+  const width = options.width === "full" ? 800 : options.width === "half" ? 398 : 360;
+  return { width, height: options.layout === "compact" ? 76 : 160 };
+}
+
+function progressBar(profile, accent, compact, width) {
   const { tier, rating } = profile;
   const goal = thresholds[tier + 1];
   if (!goal || !Number.isFinite(rating)) return "";
   const start = thresholds[tier];
   const fraction = Math.max(0, Math.min(1, (rating - start) / (goal - start)));
-  const width = compact ? 260 : 198;
+  const track = width === 800 ? (compact ? 698 : 570) : width - (compact ? 100 : 162);
   return `<g transform="translate(${compact ? 76 : 25} ${compact ? 69 : 137})">
     <title>${rating} / ${goal} AC</title>
-    <rect width="${width}" height="4" rx="2" fill="#898995" opacity=".35"/>
-    <rect width="${(width * fraction).toFixed(2)}" height="4" rx="2" fill="${accent}"/>
+    <rect width="${track}" height="4" rx="2" fill="#898995" opacity=".35"/>
+    <rect width="${(track * fraction).toFixed(2)}" height="4" rx="2" fill="${accent}"/>
   </g>`;
 }
 
@@ -110,20 +115,25 @@ export function renderBadge(profile, options = {}) {
     options.solved !== "0" && Number.isInteger(profile.solvedCount) ? profile.solvedCount.toLocaleString("en-US") + " solved" : "",
     options.class !== "0" && Number.isInteger(profile.class) ? "CLASS " + profile.class : "",
   ].filter(Boolean).join("  ·  ");
-  const height = compact ? 76 : 160;
+  const { width, height } = badgeSize(options);
+  const wide = width === 800;
   const title = xml(profile.handle + " · " + label);
   const icon = options.icon === "tier"
     ? `<path d="${tierShapes[group]}" fill="url(#metal)" stroke="currentColor" stroke-width="2"/>
        <path d="M27 28 40 18 53 28 40 45Z" fill="none" stroke="currentColor" stroke-width="2"/>`
     : Object.hasOwn(emblems, options.icon) ? emblems[options.icon] : emblems.crest;
-  const transform = compact ? "translate(14 18) scale(.64)" : "translate(252 43) scale(1.12)";
+  const transform = compact ? "translate(14 18) scale(.64)"
+    : wide ? "translate(628 26) scale(1.7)" : `translate(${width - 108} 43) scale(1.12)`;
   const x = compact ? 76 : 25;
-  const stripes = compact ? "" : `<path d="M205 133 323 15m-98 134L344 30m-84 108 81-81" stroke="${accent}" opacity=".22"/>`;
+  const stripes = compact ? "" : `<path transform="translate(${width - 360} 0)" d="M205 133 323 15m-98 134L344 30m-84 108 81-81" stroke="${accent}" opacity=".22"/>`;
+  const statsX = wide ? (compact ? 520 : 358) : x;
+  const statsY = wide ? (compact ? 43 : 86) : (compact ? 63 : 119);
+  const statsSize = wide ? (compact ? 16 : 19) : (compact ? 11 : 13);
   const stats = detail
-    ? `<text x="${x}" y="${compact ? 63 : 119}" fill="${muted}" font-size="${compact ? 11 : 13}">${xml(detail)}</text>`
+    ? `<text x="${statsX}" y="${statsY}" fill="${muted}" font-size="${statsSize}">${xml(detail)}</text>`
     : "";
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="${height}" viewBox="0 0 360 ${height}" role="img">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img">
     <title>${title}</title>
     ${options.motion === "off" ? "" : `<style>${motionStyles}</style>`}
     <defs>
@@ -132,13 +142,13 @@ export function renderBadge(profile, options = {}) {
         <stop offset="1" stop-color="#171526"/>
       </linearGradient>
     </defs>
-    <rect x=".5" y=".5" width="359" height="${height - 1}" rx="12" fill="${bg}" stroke="${accent}" stroke-opacity=".58"/>
+    <rect x=".5" y=".5" width="${width - 1}" height="${height - 1}" rx="12" fill="${bg}" stroke="${accent}" stroke-opacity=".58"/>
     ${stripes}
-    ${options.progress === "1" ? progressBar(profile, accent, compact) : ""}
+    ${options.progress === "1" ? progressBar(profile, accent, compact, width) : ""}
     <g transform="${transform}" color="${accent}">${illuminate(icon, options.motion)}</g>
     <g font-family="system-ui, sans-serif">
-      <text x="${x}" y="${compact ? 28 : 84}" fill="${ink}" font-size="${compact ? 17 : 34}" font-weight="750">${label}</text>
-      <text x="${x}" y="${compact ? 46 : 41}" fill="${muted}" font-size="12">@${xml(profile.handle)}</text>
+      <text x="${x}" y="${compact ? (wide ? 43 : 28) : (wide ? 100 : 84)}" fill="${ink}" font-size="${compact ? 17 : (wide ? 40 : 34)}" font-weight="750">${label}</text>
+      <text x="${compact && wide ? 245 : x}" y="${compact ? (wide ? 43 : 46) : 41}" fill="${muted}" font-size="${wide ? 16 : 12}">@${xml(profile.handle)}</text>
       ${stats}
     </g>
   </svg>`;
