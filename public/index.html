@@ -67,7 +67,24 @@
           <button type="button" id="reset-color" data-label="reset">기본색</button>
         </div></fieldset>
         <fieldset><legend data-label="details">표시할 항목</legend><div class="checks"><label><input type="checkbox" name="solved" checked> <span data-label="solved">푼 문제 수</span></label><label><input type="checkbox" name="class" checked> <span data-label="class">클래스</span></label>
-          <label><input type="checkbox" name="progress"> <span data-label="progress">다음 티어 진행률</span></label></div></fieldset>
+          <label><input type="checkbox" name="progress" checked> <span data-label="progress">다음 티어 진행률</span></label></div></fieldset>
+        <div id="wide-options">
+          <fieldset><legend data-label="wideOptions">한 칸 카드 설정</legend><div class="checks">
+            <label><input type="checkbox" name="rating" checked> <span data-label="rating">레이팅</span></label>
+            <label><input type="checkbox" name="rank" checked> <span data-label="rank">전체 순위</span></label>
+            <label><input type="checkbox" name="streak" checked> <span data-label="streak">연속·최장 기록</span></label>
+            <label><input type="checkbox" name="history" checked> <span data-label="history">레이팅 추이</span></label>
+            <label><input type="checkbox" name="distribution" checked> <span data-label="distribution">난이도 분포</span></label>
+            <label><input type="checkbox" name="title" checked> <span data-label="title">칭호</span></label>
+          </div></fieldset>
+          <fieldset><legend data-label="skin">배경</legend><div class="choices">
+            <label><input type="radio" name="skin" value="plain"><span data-label="plain">기본</span></label>
+            <label><input type="radio" name="skin" value="stars" checked><span data-label="stars">별빛</span></label>
+            <label><input type="radio" name="skin" value="glow"><span data-label="glow">오로라</span></label>
+            <label><input type="radio" name="skin" value="holo"><span data-label="holo">홀로그램</span></label>
+            <label><input type="radio" name="skin" value="pixel"><span data-label="pixel">픽셀</span></label>
+          </div></fieldset>
+        </div>
       </form>
     </section>
     <section class="preview" aria-labelledby="preview-title">

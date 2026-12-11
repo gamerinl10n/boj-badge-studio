@@ -222,3 +222,6 @@ footer { padding-block: 16px 30px; }
   .export { margin: 14px; }
   .stage { min-height: 174px; padding: 12px; }
 }
+
+#wide-options { margin-top: 16px; }
+#wide-options .choices label { min-width: 4.3rem; }
