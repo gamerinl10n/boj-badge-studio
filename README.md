@@ -1,5 +1,7 @@
 # BOJ Badge Studio
 
+**한국어** · [English](docs/usage.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
+
 **Animated solved.ac tier cards for GitHub profiles.** Customize the layout, colors and motion, then paste the generated snippet into your README.
 
 [배지 만들기 · Open Studio](https://boj-badge-studio.vercel.app/) · [English guide](docs/usage.md) · [v1.0.0 변경 사항](CHANGELOG.md) · [문제 신고](https://github.com/gamerinl10n/boj-badge-studio/issues)
