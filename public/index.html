@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="solved.ac 티어 배지를 꾸미고 GitHub README에 붙여 보세요.">
+<meta property="og:title" content="BOJ Badge Studio">
+<meta property="og:description" content="Animated solved.ac tier cards for your GitHub README">
+<meta property="og:image" content="https://boj-badge-studio.vercel.app/social.png">
 <title>BOJ Badge Studio</title>
 <link rel="icon" type="image/svg+xml" href="/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,14 +57,20 @@
           <label><input type="radio" name="icon" value="blades"><span data-label="blades">검</span></label>
         </div></fieldset>
         <fieldset><legend data-label="badgeTheme">배지 테마</legend><div class="choices">
-          <label><input type="radio" name="theme" value="dark" checked><span data-label="dark">다크</span></label>
+          <label><input type="radio" name="theme" value="dark"><span data-label="dark">다크</span></label>
+          <label><input type="radio" name="theme" value="auto" checked><span data-label="auto">자동</span></label>
           <label><input type="radio" name="theme" value="light"><span data-label="light">라이트</span></label>
         </div></fieldset>
         <fieldset><legend data-label="motion">애니메이션</legend><div class="choices">
-          <label><input type="radio" name="motion" value="sparkle" checked><span data-label="sparkle">반짝임</span></label>
+          <label><input type="radio" name="motion" value="sparkle"><span data-label="sparkle">반짝임</span></label>
+          <label><input type="radio" name="motion" value="ranked" checked><span data-label="ranked">티어별</span></label>
           <label><input type="radio" name="motion" value="shine"><span data-label="shine">빛줄기</span></label>
           <label><input type="radio" name="motion" value="off"><span data-label="off">끄기</span></label>
         </div></fieldset>
+        <div class="tones">
+          <label><input type="checkbox" name="palette" value="forest">CodeGrass · <span data-label="forest">숲</span></label>
+          <label><input type="checkbox" id="tint"><span data-label="gradient">배경 그라데이션</span><input type="color" id="gradient" value="#9176ff" aria-label="Gradient"></label>
+        </div>
         <fieldset><legend id="accent-label" data-label="accent">강조색</legend><div class="presets">
           <input id="accent" type="color" value="#76e4bb" aria-labelledby="accent-label">
           <button type="button" id="reset-color" data-label="reset">기본색</button>

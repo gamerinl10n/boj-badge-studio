@@ -225,3 +225,9 @@ footer { padding-block: 16px 30px; }
 
 #wide-options { margin-top: 16px; }
 #wide-options .choices label { min-width: 4.3rem; }
+
+.tones, .tones label { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.tones { justify-content:space-between; font-size:14px; }
+#gradient { width:36px; border:0; background:transparent; cursor:pointer; }
+.choices label { min-width:54px; }
+#badge { height:auto; max-width:100%; }

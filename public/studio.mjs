@@ -90,6 +90,9 @@ function render() {
   }
   if (!wide) delete options.skin;
   if (customColor) options.color = customColor;
+  if (byId("tint").checked) options.gradient = byId("gradient").value.slice(1);
+  const auto = options.theme === "auto";
+  if (auto) options.theme = byId("stage").classList.contains("light") ? "light" : "dark";
   const current = profile ?? sampleProfile(sampleTier);
   accent.value = customColor ? "#" + customColor : tierColor(current.tier);
   const svg = renderBadge(current, options);
@@ -104,14 +107,20 @@ function render() {
   byId("preview-heading").textContent = profile ? "@" + profile.handle : t("example");
   markdown.value = "";
   if (profile) {
-    const src = new URL(svgUrl(profile.handle, options), location.origin).href.replaceAll("&", "&amp;");
-    markdown.value = `<a href="https://solved.ac/u/${profile.handle}"><img width="${percent}" alt="solved.ac tier for ${profile.handle}" src="${src}"></a>`;
+    const url = theme => new URL(svgUrl(profile.handle, { ...options, theme }), location.origin).href.replaceAll("&", "&amp;");
+    const image = `<img width="${percent}" alt="solved.ac tier for ${profile.handle}" src="${url(auto ? "light" : options.theme)}">`;
+    const embed = auto ? `<picture><source media="(prefers-color-scheme: dark)" srcset="${url("dark")}">${image}</picture>` : image;
+    markdown.value = `<a href="https://solved.ac/u/${profile.handle}">${embed}</a>`;
   }
   byId("sample").hidden = Boolean(profile);
   copy.disabled = !profile;
   announceCopy();
 }
 settings.addEventListener("change", render);
+byId("gradient").addEventListener("input", () => {
+  byId("tint").checked = true;
+  render();
+});
 accent.addEventListener("input", () => {
   customColor = accent.value.slice(1);
   render();
@@ -167,6 +176,7 @@ byId("background").addEventListener("click", ({ currentTarget }) => {
   const light = byId("stage").classList.toggle("light");
   currentTarget.setAttribute("aria-pressed", String(light));
   currentTarget.textContent = t(light ? "dim" : "bright");
+  render();
 });
 
 byId("sample").addEventListener("click", () => {
