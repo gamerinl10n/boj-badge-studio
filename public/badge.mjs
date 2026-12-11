@@ -70,19 +70,28 @@ export function renderBadge(profile, options = {}) {
   const title = xml(profile.handle + " · " + label);
   const icon = Object.hasOwn(emblems, options.icon) ? emblems[options.icon] : emblems.crest;
   const transform = compact ? "translate(14 18) scale(.64)" : "translate(252 43) scale(1.12)";
-  const artwork = '<g transform="' + transform + '" color="' + accent + '">' + illuminate(icon) + '</g>';
   const x = compact ? 76 : 25;
-  const heading = compact ? 28 : 84;
+  const stripes = compact ? "" : `<path d="M205 133 323 15m-98 134L344 30m-84 108 81-81" stroke="${accent}" opacity=".22"/>`;
+  const stats = detail
+    ? `<text x="${x}" y="${compact ? 63 : 119}" fill="${muted}" font-size="${compact ? 11 : 13}">${xml(detail)}</text>`
+    : "";
 
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="' + height + '" viewBox="0 0 360 ' + height + '" role="img">' +
-    '<title>' + title + '</title><style>' + motionStyles + '</style><defs><linearGradient id="metal" x2="0%" y2="100%"><stop stop-color="' + accent +
-    '"/><stop offset="1" stop-color="#171526"/></linearGradient></defs>' +
-    '<rect x=".5" y=".5" width="359" height="' + (height - 1) + '" rx="12" fill="' + bg + '" stroke="' + accent + '" stroke-opacity=".58"/>' +
-    (compact ? '' : '<path d="M205 133 323 15m-98 134L344 30m-84 108 81-81" stroke="' + accent + '" opacity=".22"/>') +
-    artwork + '<g font-family="system-ui, sans-serif"><text x="' + x + '" y="' + heading + '" fill="' + ink +
-    '" font-size="' + (compact ? 17 : 34) + '" font-weight="750">' + label + '</text>' +
-    '<text x="' + x + '" y="' + (compact ? 46 : 41) + '" fill="' + muted +
-    '" font-size="12">@' + xml(profile.handle) + '</text>' +
-    (!detail ? '' : '<text x="' + x + '" y="' + (compact ? 63 : 119) + '" fill="' + muted + '" font-size="' + (compact ? 11 : 13) + '">' + xml(detail) + '</text>') +
-    '</g></svg>';
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="${height}" viewBox="0 0 360 ${height}" role="img">
+    <title>${title}</title>
+    <style>${motionStyles}</style>
+    <defs>
+      <linearGradient id="metal" x2="0%" y2="100%">
+        <stop stop-color="${accent}"/>
+        <stop offset="1" stop-color="#171526"/>
+      </linearGradient>
+    </defs>
+    <rect x=".5" y=".5" width="359" height="${height - 1}" rx="12" fill="${bg}" stroke="${accent}" stroke-opacity=".58"/>
+    ${stripes}
+    <g transform="${transform}" color="${accent}">${illuminate(icon)}</g>
+    <g font-family="system-ui, sans-serif">
+      <text x="${x}" y="${compact ? 28 : 84}" fill="${ink}" font-size="${compact ? 17 : 34}" font-weight="750">${label}</text>
+      <text x="${x}" y="${compact ? 46 : 41}" fill="${muted}" font-size="12">@${xml(profile.handle)}</text>
+      ${stats}
+    </g>
+  </svg>`;
 }
