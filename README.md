@@ -1,55 +1,43 @@
 # BOJ Badge Studio
 
-solved.ac 티어 배지를 직접 꾸며 GitHub README에 붙이는 도구입니다.
+**Animated solved.ac tier cards for GitHub profiles.** Customize the layout, colors and motion, then paste the generated snippet into your README.
 
-- 방패, 보석, 검 문장과 카드형·한 줄형 배지
-- 라이트·다크 배경 미리보기와 푼 문제 수·클래스 표시 설정
-- 공개 SVG 주소를 포함한 Markdown 복사
+[배지 만들기 · Open Studio](https://boj-badge-studio.vercel.app/) · [English guide](docs/usage.md) · [v1.0.0 변경 사항](CHANGELOG.md) · [문제 신고](https://github.com/gamerinl10n/boj-badge-studio/issues)
 
-## 디자인 예시
+[![gamerinl10n의 solved.ac 전체 카드](https://boj-badge-studio.vercel.app/api/badge?handle=gamerinl10n&width=full&palette=forest&motion=ranked&theme=light&progress=1&color=29856d)](https://boj-badge-studio.vercel.app/)
 
-![CodeGrass Forest](https://boj-badge-studio.vercel.app/api/badge?handle=gamerinl10n&width=full&palette=forest&motion=ranked&theme=light&progress=1&color=29856d)
+백준에서 푼 문제의 **solved.ac 티어**와 다음 티어까지의 진행률을 GitHub 프로필에 표시하세요. 별도 서버나 API 키 없이 공개 스튜디오에서 만들 수 있습니다.
 
-![Aurora](https://boj-badge-studio.vercel.app/api/badge?handle=gamerinl10n&width=full&skin=glow&motion=ranked&gradient=9366ff&progress=1)
+## 1분 만에 적용하기
 
-자동 테마는 GitHub README의 `<picture>`에서 시스템 색상 설정에 따라 SVG를 선택합니다. 스튜디오의 미리보기 배경 버튼으로 두 상태를 확인하세요.
+1. [스튜디오](https://boj-badge-studio.vercel.app/)에서 **solved.ac 핸들**을 입력하고 **조회**를 누릅니다. GitHub 사용자명과 다를 수 있습니다.
+2. 통계와 그래프를 함께 보려면 **한 칸**, 다른 카드와 나란히 놓으려면 **반 칸**을 고릅니다.
+3. 테마와 문장, 애니메이션을 선택합니다. **자동** 테마는 미리보기 배경 버튼으로 밝고 어두운 상태를 확인하세요.
+4. **Markdown 복사**를 누르고 GitHub의 `사용자명/사용자명` 저장소에서 `README.md` 본문에 붙여 넣습니다. 코드 블록으로 감싸지 마세요.
+5. **Preview**에서 배치를 확인하고 **Commit changes**로 저장합니다.
 
-- `motion=ranked`는 티어 그룹별 효과를 적용합니다. 움직임 줄이기를 지원합니다.
-- `palette=forest`는 CodeGrass와 어울리는 숲 배경입니다.
-- `color=29856d`는 강조색, `gradient=9366ff`는 배경에 섞을 색입니다. # 없이 6자리 HEX를 사용하세요.
+### 코드로 바로 붙여 넣기
 
-## 내 배지 만들기
+아래 `YOUR_HANDLE` 두 곳을 본인의 solved.ac 핸들로 바꾸세요.
 
-[BOJ Badge Studio 열기](https://boj-badge-studio.vercel.app) → solved.ac 핸들 조회 → 디자인 선택 → **Markdown 복사** → GitHub 프로필 README에 붙여 넣기
-
-[![gamerinl10n의 티어](https://boj-badge-studio.vercel.app/api/badge?handle=gamerinl10n)](https://solved.ac/u/gamerinl10n)
-
-![한 줄 배지](https://boj-badge-studio.vercel.app/api/badge?handle=gamerinl10n&layout=compact&theme=light&icon=gem&motion=off)
-
-```md
-[![solved.ac](https://boj-badge-studio.vercel.app/api/badge?handle=gamerinl10n)](https://solved.ac/u/gamerinl10n)
+```html
+<a href="https://solved.ac/u/YOUR_HANDLE">
+  <img width="94.5%" alt="solved.ac tier" src="https://boj-badge-studio.vercel.app/api/badge?handle=YOUR_HANDLE&amp;width=full&amp;motion=ranked&amp;progress=1">
+</a>
 ```
 
-예시의 두 핸들을 내 핸들로 바꾸세요. GitHub 이미지 캐시 때문에 변경 사항이 늦게 표시될 수 있습니다.
+자동 테마는 스튜디오가 생성하는 `<picture>` 전체를 복사하세요. 화면의 색상 설정에 따라 두 SVG 중 하나를 표시합니다.
 
-[개인정보 처리방침](https://boj-badge-studio.vercel.app/privacy.html)
+### 반 칸과 한 줄 비교
 
-## 직접 호스팅하기
+<img width="47%" alt="반 칸 오로라 색상 카드" src="https://boj-badge-studio.vercel.app/api/badge?handle=gamerinl10n&amp;width=half&amp;gradient=9366ff&amp;icon=tier&amp;motion=sparkle"> <img width="47%" alt="한 줄 정적 배지" src="https://boj-badge-studio.vercel.app/api/badge?handle=gamerinl10n&amp;width=half&amp;layout=compact&amp;theme=light&amp;icon=gem&amp;motion=off">
 
-Node.js 22 이상에서 `npx vercel dev`를 실행합니다. API 설정 전에도 예시 티어로 편집기를 사용할 수 있습니다.
+## 디자인과 데이터
 
-실제 조회를 활성화하려면 [solved.ac Backstage](https://backstage.solved.ac/developer/apps)에서 애플리케이션을 등록하고 다음 값을 서버 환경 변수로 설정하세요. 비밀 값은 저장소에 커밋하지 마세요.
+- `motion=ranked`는 티어별 효과를 적용합니다. 동작 줄이기 설정을 지원합니다.
+- `palette=forest`는 [CodeGrass](https://github.com/gamerinl10n/codegrass)와 어울리는 배경입니다. `gradient=9366ff`로 배경에 색을 더할 수 있습니다.
 
-| 변수 | 값 |
-| --- | --- |
-| `SOLVED_AC_CLIENT_ID` | 애플리케이션 Client ID |
-| `SOLVED_AC_CLIENT_SECRET` | 애플리케이션 Secret |
-
-배포 후 편집기에서 생성한 Markdown은 `/api/badge`를 가리킵니다. URL의 `handle`은 solved.ac 핸들이며, 백준 아이디와 다를 수 있습니다. `layout`은 `card` 또는 `compact`, `theme`은 `dark` 또는 `light`, `icon`은 `crest`, `gem`, `blades` 중 하나입니다. `solved=0`, `class=0`으로 해당 항목을 숨길 수 있습니다.
-
-프로필은 solved.ac 공식 v4 API에서 조회합니다. 핸들과 공개 통계(티어, 해결 수, 클래스)는 배지를 만드는 데 사용하며 데이터베이스에 저장하지 않습니다. 짧은 응답 캐시로 중복 조회를 줄입니다. 배지 문장은 이 프로젝트의 오리지널 디자인입니다.
-
-## 꾸미기 옵션
+### 꾸미기 옵션
 
 - `icon=tier`는 티어에 따라 문양이 달라집니다.
 - `motion=sparkle`은 빛과 별, `motion=shine`은 빛만 표시합니다. `motion=off`는 정적 SVG를 만듭니다.
@@ -69,3 +57,28 @@ Node.js 22 이상에서 `npx vercel dev`를 실행합니다. API 설정 전에�
 - 순위와 최근 90일 AC 레이팅 기록은 공식 API에서 결과를 받은 경우에 표시합니다. 그래프는 관측값이 두 개 이상일 때 표시합니다.
 - 난이도 분포는 레이팅 산정용 히스토그램에서 등급이 있는 문제만 합산합니다. B·S·G·P·D·R은 브론즈부터 루비까지의 등급입니다.
 - 자체 칭호는 최장 30일 연속 풀이 시 Marathoner, 그 외 해결 수 1,000·100·50개 이상이면 각각 Pathfinder·Trailblazer·Explorer, 그 미만이면 Rookie입니다.
+
+
+## 자주 묻는 질문
+
+- **티어가 갱신되지 않아요.** 서버와 GitHub가 이미지를 캐시합니다. 이미지 주소를 직접 열어 최신 값과 비교하세요.
+- **배지가 보이지 않아요.** solved.ac 프로필 주소의 핸들을 확인하고 스튜디오에서 다시 조회하세요. 복사한 HTML의 줄 앞에 들여쓰기를 넣으면 코드로 표시될 수 있습니다.
+- **그래프가 없어요.** 한 칸 카드형에서 기록 표시를 켜고 관측값이 충분한지 확인하세요.
+
+## 직접 호스팅하기
+
+Node.js 22 이상에서 `npm install`, `npm test`, `npm run build`를 차례로 실행한 뒤 `npx vercel dev`를 실행합니다. API 설정 전에도 예시 티어로 편집기를 사용할 수 있습니다.
+
+실제 조회를 활성화하려면 [solved.ac Backstage](https://backstage.solved.ac/developer/apps)에서 애플리케이션을 등록하고 다음 값을 서버 환경 변수로 설정하세요. 비밀 값은 저장소에 커밋하지 마세요.
+
+| 변수 | 값 |
+| --- | --- |
+| `SOLVED_AC_CLIENT_ID` | 애플리케이션 Client ID |
+| `SOLVED_AC_CLIENT_SECRET` | 애플리케이션 Secret |
+
+배포 후 편집기에서 생성한 Markdown은 `/api/badge`를 가리킵니다. URL의 `handle`은 solved.ac 핸들이며, 백준 아이디와 다를 수 있습니다. `layout`은 `card` 또는 `compact`, `theme`은 `dark` 또는 `light`, `icon`은 `crest`, `gem`, `blades`, `tier` 중 하나입니다. `solved=0`, `class=0`으로 해당 항목을 숨길 수 있습니다.
+
+프로필은 solved.ac 공식 v4 API에서 조회합니다. 핸들과 공개 통계(티어, 해결 수, 클래스)는 배지를 만드는 데 사용하며 데이터베이스에 저장하지 않습니다. 짧은 응답 캐시로 중복 조회를 줄입니다. 배지 문장은 이 프로젝트의 오리지널 디자인입니다.
+
+
+[개인정보 처리방침](https://boj-badge-studio.vercel.app/privacy.html) · [solved.ac](https://solved.ac/)
