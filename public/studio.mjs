@@ -1,5 +1,5 @@
 import { messages } from "./locale.mjs";
-import { demo, renderBadge, svgUrl, validHandle } from "./badge.mjs";
+import { demo, sampleProfile, tierColor, renderBadge, svgUrl, validHandle } from "./badge.mjs";
 
 const byId = (id) => document.getElementById(id);
 const form = byId("lookup");
@@ -12,6 +12,8 @@ const status = byId("lookup-status");
 const copyStatus = byId("copy-status");
 let profile = null;
 let sampleTier = demo.tier;
+let customColor = "";
+const accent = byId("accent");
 let pendingLookup;
 let lookupMessage = "hint";
 let copyMessage;
@@ -81,7 +83,11 @@ function render() {
   const options = Object.fromEntries(new FormData(settings));
   options.solved = options.solved ? "1" : "0";
   options.class = options.class ? "1" : "0";
-  const svg = renderBadge(profile ?? { ...demo, tier: sampleTier }, options);
+  options.progress = options.progress ? "1" : "0";
+  if (customColor) options.color = customColor;
+  const current = profile ?? sampleProfile(sampleTier);
+  accent.value = customColor ? "#" + customColor : tierColor(current.tier);
+  const svg = renderBadge(current, options);
   preview.height = options.layout === "compact" ? 76 : 160;
   preview.src = "data:image/svg+xml," + encodeURIComponent(svg);
   preview.classList.remove("reveal");
@@ -96,6 +102,28 @@ function render() {
   announceCopy();
 }
 settings.addEventListener("change", render);
+accent.addEventListener("input", () => {
+  customColor = accent.value.slice(1);
+  render();
+});
+byId("reset-color").addEventListener("click", () => {
+  customColor = "";
+  render();
+});
+const presets = {
+  classic: { layout: "card", icon: "crest", theme: "dark", motion: "sparkle" },
+  aurora: { layout: "card", icon: "tier", theme: "dark", motion: "shine" },
+  mini: { layout: "compact", icon: "gem", theme: "light", motion: "off" },
+};
+for (const button of settings.querySelectorAll("[data-preset]")) {
+  button.addEventListener("click", () => {
+    const name = button.dataset.preset;
+    for (const [key, value] of Object.entries(presets[name])) settings.elements[key].value = value;
+    settings.elements.progress.checked = name === "aurora";
+    customColor = name === "aurora" ? "83e4cd" : "";
+    render();
+  });
+}
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -111,7 +139,7 @@ form.addEventListener("submit", async (event) => {
     const response = await fetch("/api/profile?" + new URLSearchParams({ handle }), { signal: request.signal });
     if (request.signal.aborted) return;
     if (!response.ok) {
-      announceLookup(response.status === 503 ? "unavailable" : response.status === 404 ? "missing" : "failed");
+      announceLookup(response.status === 429 ? "busy" : response.status === 503 ? "unavailable" : response.status === 404 ? "missing" : "failed");
       return;
     }
     const result = await response.json();
@@ -131,7 +159,7 @@ byId("background").addEventListener("click", ({ currentTarget }) => {
 });
 
 byId("sample").addEventListener("click", () => {
-  sampleTier = sampleTier >= 28 ? 3 : sampleTier + 5;
+  sampleTier = sampleTier >= 31 ? 0 : Math.min(31, sampleTier + (sampleTier === 0 ? 3 : 5));
   render();
 });
 
