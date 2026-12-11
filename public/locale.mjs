@@ -56,7 +56,20 @@ export const messages = {
     "busy": "조회가 많아요. 잠시 후 다시 시도해 주세요.",
     "readmeWidth": "README 너비",
     "full": "한 칸",
-    "half": "반 칸"
+    "half": "반 칸",
+    "wideOptions": "한 칸 카드 설정",
+    "rating": "레이팅",
+    "rank": "전체 순위",
+    "streak": "연속·최장 기록",
+    "history": "레이팅 추이",
+    "distribution": "난이도 분포",
+    "title": "칭호",
+    "skin": "배경",
+    "plain": "기본",
+    "stars": "별빛",
+    "glow": "오로라",
+    "holo": "홀로그램",
+    "pixel": "픽셀"
   },
   "en": {
     "settings": "Badge settings",
@@ -115,7 +128,20 @@ export const messages = {
     "busy": "Too many requests. Please try again later.",
     "readmeWidth": "README width",
     "full": "Full row",
-    "half": "Half row"
+    "half": "Half row",
+    "wideOptions": "Full card options",
+    "rating": "Rating",
+    "rank": "Global rank",
+    "streak": "Current & best streak",
+    "history": "Rating trend",
+    "distribution": "Difficulty mix",
+    "title": "Title",
+    "skin": "Background",
+    "plain": "Plain",
+    "stars": "Stars",
+    "glow": "Aurora",
+    "holo": "Holo",
+    "pixel": "Pixel"
   },
   "zh-CN": {
     "settings": "徽章设置",
@@ -174,7 +200,20 @@ export const messages = {
     "busy": "请求过于频繁，请稍后重试。",
     "readmeWidth": "README 宽度",
     "full": "整行",
-    "half": "半行"
+    "half": "半行",
+    "wideOptions": "整行卡片设置",
+    "rating": "评分",
+    "rank": "全球排名",
+    "streak": "连续与最长纪录",
+    "history": "评分趋势",
+    "distribution": "难度分布",
+    "title": "称号",
+    "skin": "背景",
+    "plain": "默认",
+    "stars": "星光",
+    "glow": "极光",
+    "holo": "全息",
+    "pixel": "像素"
   },
   "ja": {
     "settings": "バッジ設定",
@@ -233,6 +272,19 @@ export const messages = {
     "busy": "アクセスが集中しています。しばらくしてから再試行してください。",
     "readmeWidth": "README の幅",
     "full": "全幅",
-    "half": "半幅"
+    "half": "半幅",
+    "wideOptions": "全幅カード設定",
+    "rating": "レーティング",
+    "rank": "全体順位",
+    "streak": "連続・最長記録",
+    "history": "レーティング推移",
+    "distribution": "難易度分布",
+    "title": "称号",
+    "skin": "背景",
+    "plain": "標準",
+    "stars": "星空",
+    "glow": "オーロラ",
+    "holo": "ホロ",
+    "pixel": "ピクセル"
   }
 };

@@ -36,9 +36,11 @@ export function tierColor(tier) {
   return ranks[Math.ceil(tier / 5)][1];
 }
 
-export function badgeSize(options) {
+export function badgeSize(options, profile) {
   const width = options.width === "full" ? 800 : options.width === "half" ? 398 : 360;
-  return { width, height: options.layout === "compact" ? 76 : 160 };
+  const charts = (options.history !== "0" && profile?.history?.length > 1) ||
+    (options.distribution !== "0" && profile?.distribution?.length === 6);
+  return { width, height: options.layout === "compact" ? 76 : width === 800 && charts ? 220 : 160 };
 }
 
 function progressBar(profile, accent, compact, width) {
@@ -58,7 +60,11 @@ function progressBar(profile, accent, compact, width) {
 export function sampleProfile(tier) {
   const start = thresholds[tier];
   const end = thresholds[tier + 1] ?? start;
-  return { ...demo, tier, rating: Math.round(start + (end - start) * .64) };
+  return { ...demo, tier, rank: 12345, currentStreak: 7, maxStreak: 30,
+    distribution: [80, 92, 48, 21, 5, 1],
+    history: [0, 12, 8, 32, 30, 44, 63].map((value, i) => ({
+      day: "2026-01-" + String(i + 1).padStart(2, "0"), value: start + Math.round((end-start)*value/100)
+    })), rating: Math.round(start + (end - start) * .64) };
 }
 
 export const motionStyles = `@media (prefers-reduced-motion: no-preference) {
@@ -99,6 +105,103 @@ function illuminate(icon, motion) {
   <g transform="translate(11 45) scale(.72)"><g class="star echo" opacity="0">${star}</g></g>`}`;
 }
 
+function backdrop(skin, accent) {
+  switch (skin) {
+    case "plain": return "";
+    case "glow":
+      return `<defs><radialGradient id="glow"><stop stop-color="${accent}" stop-opacity=".32"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></radialGradient></defs>
+        <ellipse cx="122" cy="35" rx="330" ry="165" fill="url(#glow)"/>`;
+    case "holo":
+      return `<defs><linearGradient id="foil"><stop stop-color="#61e3fd"/><stop offset=".5" stop-color="#cd85ff"/><stop offset="1" stop-color="#f4c886"/></linearGradient></defs>
+        <path fill="url(#foil)" opacity=".18" d="M0 0H340L120 220H0ZM410 0H465L245 220H190Z"/>`;
+    case "pixel":
+      return `<defs><pattern id="pixels" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M8 0h6v6H8zM27 23h4v4h-4z" fill="${accent}" opacity=".14"/></pattern></defs>
+        <rect width="800" height="220" fill="url(#pixels)"/>`;
+    default:
+      return `<g fill="${accent}" opacity=".42">${Array.from({length: 30}, (_, i) =>
+        `<circle cx="${(i * 151 + 23) % 795}" cy="${(i * i * 19 + 11) % 214}" r="${i % 4 ? .7 : 1.5}"/>`).join("")}</g>`;
+  }
+}
+
+function trendLine(history, accent) {
+  const values = history.map(point => point.value);
+  const low = Math.min(...values);
+  const high = Math.max(...values);
+  const start = Date.parse(history[0].day);
+  const duration = Date.parse(history.at(-1).day) - start;
+  const points = history.map(({day, value}) => {
+    const x = 25 + 334 * (Date.parse(day) - start) / (duration || 1);
+    const y = high === low ? 189 : 202 - 24 * (value - low) / (high - low);
+    return x.toFixed(1) + "," + y.toFixed(1);
+  });
+  return `<text x="25" y="167">AC RATING · 90D</text>
+    <text x="359" y="167" text-anchor="end">${values[0]} → ${values.at(-1)}</text>
+    <polyline points="${points.join(" ")}" stroke="${accent}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>`;
+}
+
+function difficultyMix(counts) {
+  const max = Math.max(1, ...counts);
+  return `<text x="411" y="167">RATED PROBLEMS</text>` + counts.map((count, i) => {
+    const [name, color] = ranks[i + 1];
+    return `<g transform="translate(${411 + i * 62} 190)">
+      <title>${name} · ${count}</title>
+      <text font-size="12">${name[0]} ${count}</text>
+      <rect y="7" width="49" height="4" rx="2" fill="#888" opacity=".25"/>
+      <rect y="7" width="${49 * count / max}" height="4" rx="2" fill="${color}"/>
+    </g>`;
+  }).join("");
+}
+
+function wideBody(profile, options, palette, label, icon) {
+  const { ink, muted, accent } = palette;
+  const { tier, rating, solvedCount, currentStreak, maxStreak } = profile;
+  const goal = thresholds[tier + 1];
+  const showProgress = options.progress !== "0" && goal && Number.isFinite(rating);
+  const nextRank = tier === 30 ? "Master" : ranks[Math.ceil((tier + 1) / 5)]?.[0] + " " + divisions[tier % 5];
+  const fraction = Math.max(0, Math.min(1, (rating - thresholds[tier]) / (goal - thresholds[tier])));
+  const stats = [];
+  function stat(key, name, value, suffix = "") {
+    if (options[key] !== "0" && Number.isSafeInteger(value) && value >= 0) {
+      stats.push([name, value.toLocaleString("en-US") + suffix]);
+    }
+  }
+  stat("solved", "SOLVED", solvedCount);
+  if (profile.rank > 0) stat("rank", "GLOBAL RANK", profile.rank);
+  stat("streak", "STREAK", currentStreak, "d");
+  stat("streak", "BEST", maxStreak, "d");
+  stat("class", "CLASS", profile.class);
+  const columns = stats.length > 4 ? 3 : 2;
+  const statsSvg = stats.map(([name, value], i) => {
+    const x = 472 + i % columns * (312 / columns);
+    const y = (stats.length <= 2 ? 56 : 31) + Math.floor(i / columns) * 58;
+    return `<g transform="translate(${x} ${y})"><text fill="${muted}" font-size="11" letter-spacing=".6">${name}</text>
+      <text y="25" font-size="${value.length > 7 ? 16 : 20}" font-weight="700">${value}</text></g>`;
+  }).join("");
+  const award = maxStreak >= 30 ? "Marathoner" : solvedCount >= 1000 ? "Pathfinder" :
+    solvedCount >= 100 ? "Trailblazer" : solvedCount >= 50 ? "Explorer" : "Rookie";
+  const trend = options.history !== "0" && profile.history?.length > 1;
+  const mix = options.distribution !== "0" && profile.distribution?.length === 6;
+  return `<g clip-path="url(#inside)">${backdrop(options.skin, accent)}</g>
+    <g transform="translate(21 28) scale(1.4)" color="${accent}">${illuminate(icon, options.motion)}</g>
+    <g font-family="system-ui, sans-serif" fill="${ink}">
+      ${options.title !== "0" ? `<text x="77" y="129" text-anchor="middle" font-size="13" fill="${muted}">${award}</text>` : ""}
+      <text x="151" y="31" fill="${muted}" font-size="15">@${xml(profile.handle)}</text>
+      <text x="151" y="69" font-size="32" font-weight="750">${label}</text>
+      ${options.rating !== "0" && Number.isFinite(rating) ? `<text x="151" y="94" font-size="15" font-weight="650">${rating} AC</text>` : ""}
+      ${showProgress ? `<text x="428" y="94" text-anchor="end" font-size="13" fill="${muted}">${Math.max(0, goal-rating)} pts → ${nextRank}</text>
+        <rect x="151" y="110" width="232" height="7" rx="3.5" fill="#888" opacity=".3"/>
+        <rect x="151" y="110" width="${232 * fraction}" height="7" rx="3.5" fill="${accent}"/>
+        <text x="428" y="119" text-anchor="end" font-size="13">${Math.round(100 * fraction)}%</text>` : ""}
+      <path d="M449 20V129" stroke="${muted}" opacity=".24"/>
+      ${statsSvg}
+      <g font-size="11" fill="${muted}">
+        ${trend || mix ? `<path d="M25 145H775" stroke="${muted}" opacity=".24"/>` : ""}
+        ${trend ? trendLine(profile.history, accent) : ""}
+        ${mix ? difficultyMix(profile.distribution) : ""}
+      </g>
+    </g>`;
+}
+
 export function renderBadge(profile, options = {}) {
   const tier = profile.tier;
   const group = tier === 0 ? 0 : Math.ceil(tier / 5);
@@ -115,15 +218,16 @@ export function renderBadge(profile, options = {}) {
     options.solved !== "0" && Number.isInteger(profile.solvedCount) ? profile.solvedCount.toLocaleString("en-US") + " solved" : "",
     options.class !== "0" && Number.isInteger(profile.class) ? "CLASS " + profile.class : "",
   ].filter(Boolean).join("  ·  ");
-  const { width, height } = badgeSize(options);
+  const { width, height } = badgeSize(options, profile);
   const wide = width === 800;
   const title = xml(profile.handle + " · " + label);
   const icon = options.icon === "tier"
     ? `<path d="${tierShapes[group]}" fill="url(#metal)" stroke="currentColor" stroke-width="2"/>
        <path d="M27 28 40 18 53 28 40 45Z" fill="none" stroke="currentColor" stroke-width="2"/>`
     : Object.hasOwn(emblems, options.icon) ? emblems[options.icon] : emblems.crest;
+  const detailed = wide && !compact;
   const transform = compact ? "translate(14 18) scale(.64)"
-    : wide ? "translate(628 26) scale(1.7)" : `translate(${width - 108} 43) scale(1.12)`;
+    : `translate(${width - 108} 43) scale(1.12)`;
   const x = compact ? 76 : 25;
   const stripes = compact ? "" : `<path transform="translate(${width - 360} 0)" d="M205 133 323 15m-98 134L344 30m-84 108 81-81" stroke="${accent}" opacity=".22"/>`;
   const statsX = wide ? (compact ? 520 : 358) : x;
@@ -137,12 +241,14 @@ export function renderBadge(profile, options = {}) {
     <title>${title}</title>
     ${options.motion === "off" ? "" : `<style>${motionStyles}</style>`}
     <defs>
+      <clipPath id="inside"><rect x="1" y="1" width="${width-2}" height="${height-2}" rx="12"/></clipPath>
       <linearGradient id="metal" x2="0%" y2="100%">
         <stop stop-color="${accent}"/>
         <stop offset="1" stop-color="#171526"/>
       </linearGradient>
     </defs>
     <rect x=".5" y=".5" width="${width - 1}" height="${height - 1}" rx="12" fill="${bg}" stroke="${accent}" stroke-opacity=".58"/>
+    ${detailed ? wideBody(profile, options, { ink, muted, accent }, label, icon) : `
     ${stripes}
     ${options.progress === "1" ? progressBar(profile, accent, compact, width) : ""}
     <g transform="${transform}" color="${accent}">${illuminate(icon, options.motion)}</g>
@@ -150,6 +256,6 @@ export function renderBadge(profile, options = {}) {
       <text x="${x}" y="${compact ? (wide ? 43 : 28) : (wide ? 100 : 84)}" fill="${ink}" font-size="${compact ? 17 : (wide ? 40 : 34)}" font-weight="750">${label}</text>
       <text x="${compact && wide ? 245 : x}" y="${compact ? (wide ? 43 : 46) : 41}" fill="${muted}" font-size="${wide ? 16 : 12}">@${xml(profile.handle)}</text>
       ${stats}
-    </g>
+    </g>`}
   </svg>`;
 }

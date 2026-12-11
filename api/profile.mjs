@@ -5,7 +5,7 @@ export default async function handler(req, res) {
     res.setHeader("Allow", "GET, HEAD");
     return res.status(405).end();
   }
-  const { profile, status } = await getProfile(req.query.handle);
+  const { profile, status } = await getProfile(req.query.handle, true);
   res.setHeader("Cache-Control", status === 200 ? "public, max-age=60, s-maxage=300" : "no-store");
   return res.status(status).json(profile ?? { error: status });
 }

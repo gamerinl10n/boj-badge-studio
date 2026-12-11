@@ -81,14 +81,19 @@ theme.addEventListener("click", () => {
 
 function render() {
   const options = Object.fromEntries(new FormData(settings));
-  options.solved = options.solved ? "1" : "0";
-  options.class = options.class ? "1" : "0";
-  options.progress = options.progress ? "1" : "0";
+  const wide = options.width === "full" && options.layout === "card";
+  byId("wide-options").hidden = !wide;
+  for (const key of ["solved", "class", "progress"]) options[key] = options[key] ? "1" : "0";
+  for (const key of ["rating", "rank", "streak", "history", "distribution", "title"]) {
+    if (wide && !options[key]) options[key] = "0";
+    else delete options[key];
+  }
+  if (!wide) delete options.skin;
   if (customColor) options.color = customColor;
   const current = profile ?? sampleProfile(sampleTier);
   accent.value = customColor ? "#" + customColor : tierColor(current.tier);
   const svg = renderBadge(current, options);
-  const size = badgeSize(options);
+  const size = badgeSize(options, current);
   preview.width = size.width;
   preview.height = size.height;
   const percent = options.width === "full" ? "94.5%" : "47%";
@@ -124,7 +129,8 @@ for (const button of settings.querySelectorAll("[data-preset]")) {
   button.addEventListener("click", () => {
     const name = button.dataset.preset;
     for (const [key, value] of Object.entries(presets[name])) settings.elements[key].value = value;
-    settings.elements.progress.checked = name === "aurora";
+    settings.elements.progress.checked = name !== "mini";
+    settings.elements.skin.value = name === "aurora" ? "glow" : "stars";
     customColor = name === "aurora" ? "83e4cd" : "";
     render();
   });

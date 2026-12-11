@@ -47,3 +47,13 @@ Node.js 22 이상에서 `npx vercel dev`를 실행합니다. API 설정 전에�
 ### README 너비
 
 한 칸은 94.5%, 반 칸은 47%입니다. 편집기에서 복사한 HTML을 README에 그대로 붙여 넣으세요. 반 칸 두 장을 나란히 놓을 때는 두 태그 사이에 빈 줄을 넣지 마세요. `width=full`은 가로형, `width=half`는 반 칸용 SVG를 만듭니다. 너비를 생략한 기존 URL은 360px을 유지합니다.
+
+### 한 칸 프로필 카드
+
+[![전체 카드 예시](https://boj-badge-studio.vercel.app/api/badge?handle=gamerinl10n&width=full&skin=stars)](https://boj-badge-studio.vercel.app)
+
+한 칸 카드에서는 `rating`, `progress`, `rank`, `streak`, `history`, `distribution`, `title`을 각각 `0`으로 숨길 수 있습니다. 배경은 `skin=plain|stars|glow|holo|pixel` 중 하나를 선택하세요.
+
+- 순위와 최근 90일 AC 레이팅 기록은 공식 API에서 결과를 받은 경우에 표시합니다. 그래프는 관측값이 두 개 이상일 때 표시합니다.
+- 난이도 분포는 레이팅 산정용 히스토그램에서 등급이 있는 문제만 합산합니다. B·S·G·P·D·R은 브론즈부터 루비까지의 등급입니다.
+- 자체 칭호는 최장 30일 연속 풀이 시 Marathoner, 그 외 해결 수 1,000·100·50개 이상이면 각각 Pathfinder·Trailblazer·Explorer, 그 미만이면 Rookie입니다.
